@@ -6,8 +6,16 @@
 <title>Aptitude Quiz — Proctored Test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<!-- Supabase JS Client library -->
+
+<!-- Primary Supabase CDN -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Fallback Supabase CDN if primary is blocked -->
+<script>
+  if (!window.supabase) {
+    document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');
+  }
+</script>
+
 <style>
   :root{
     --ink:#12161f;
@@ -165,7 +173,7 @@
 </div>
 
 <div class="wrap">
-  <div class="card" id="app"></div>
+  <div class="card" id="app">Loading...</div>
   <div class="adminlink"><a id="adminToggle">Instructor report</a></div>
 </div>
 
@@ -205,19 +213,31 @@ const QUESTIONS = [
 ];
 const ADMIN_PASSCODE = "1234";
 
-/* ---------------- Supabase Setup (Updated Schema) ---------------- */
+/* ---------------- Safe Supabase Setup ---------------- */
 const SUPABASE_URL = "https://zbloolkmppuahkbquhlz.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_emBP8iTRI-E4CapM2S2RYQ_Rt3UdmCd";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function getSupabaseClient(){
+  if (window.supabaseClient) return window.supabaseClient;
+  if (window.supabase && typeof window.supabase.createClient === 'function') {
+    window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    return window.supabaseClient;
+  }
+  return null;
+}
 
 async function backendCheckEmail(email){
-  const { data, error } = await supabase.from('quiz_attempts').select('email').eq('email', email);
+  const client = getSupabaseClient();
+  if(!client) return false;
+  const { data, error } = await client.from('quiz_attempts').select('email').eq('email', email);
   if(error){ console.error('Error checking email:', error); return false; }
   return data && data.length > 0;
 }
 
 async function backendSubmit(record){
-  const { data, error } = await supabase.from('quiz_attempts').insert([{
+  const client = getSupabaseClient();
+  if(!client) throw new Error("Supabase client not initialized");
+  const { data, error } = await client.from('quiz_attempts').insert([{
     name: record.name,
     roll_no: record.roll,
     email: record.email,
@@ -232,7 +252,9 @@ async function backendSubmit(record){
 }
 
 async function backendList(){
-  const { data, error } = await supabase.from('quiz_attempts').select('*').order('created_at', { ascending: false });
+  const client = getSupabaseClient();
+  if(!client) return [];
+  const { data, error } = await client.from('quiz_attempts').select('*').order('created_at', { ascending: false });
   if(error){ console.error('Error fetching list:', error); return []; }
   return data || [];
 }
@@ -256,9 +278,7 @@ const ROSTER = [
 ["25205046","SRIRAM S"],["25205047","ASMITHA V"],["25205048","MUTHU AMUTHA D"],
 ["25205049","S PRIYA DHARSHINI"],["25205050","KARINA SRI P"],["25205051","SWARNAMALA B"],
 ["25205052","TAMILCHELVAN"],["25205053","SHARMILA S"],["25205054","HEMASRI S"],
-["25205055","KAYALVIZHI T"],["25205056","NITISH RAMALINGAM G C"],["25205057","SUBRAMANIAN G"],
-["25205058","ESHWARA KUMAR N"],["25205059","KARTHICK BALAJI A"],["25205060","DHIVYAVANI"],["25205061","SIVARAJ"],["25205062","PRIYA DHARSHINI N"],["25205063","NEHA ROY R"],
-["25205064","RAM PRAKASH"]
+["25205055","KAYALVIZHI T"],["25205056","NITISH RAMALINGAM G C"],["25205057","SUBRAMANIAN G"],["25205058","ESHWARA KUMAR N"],["25205059","KARTHICK BALAJI A"],["25205060","DHIVYAVANI"],["25205061","SIVARAJ"],["25205062","PRIYA DHARSHINI N"],["25205063","NEHA ROY R"],["25205064","RAM PRAKASH"]
 ].map(([roll,name])=>({roll, name}));
 
 function normalize(s){ return s.trim().toUpperCase().replace(/\s+/g,' '); }
@@ -349,11 +369,11 @@ function renderRegistration(){
       </ul>
     </div>
     <label>Full name</label>
-    <input type="text" id="fName" placeholder="e.g. Priya Sharma">
+    <input type="text" id="fName" placeholder="e.g. VIGNESH V S">
     <label>Roll number</label>
     <input type="text" id="fRoll" placeholder="e.g. 25205001">
     <label>Gmail address</label>
-    <input type="text" id="fEmail" placeholder="rollno@nec.edu.in">
+    <input type="text" id="fEmail" placeholder="25205001@nec.edu.in">
     <p class="hint">Your Gmail must be exactly &lt;your roll number&gt;@nec.edu.in — and must match your registered name. Each Gmail can attempt the test only once.</p>
     <div id="regError" style="display:none;color:var(--danger);background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.35);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px;"></div>
     <button class="btn" id="startBtn">Begin Test</button>
@@ -600,8 +620,10 @@ async function renderAdmin(){
 }
 
 /* ---------------- Init ---------------- */
-setStatus('standby');
-renderRegistration();
+window.addEventListener('DOMContentLoaded', ()=>{
+  setStatus('standby');
+  renderRegistration();
+});
 </script>
 </body>
 </html>
