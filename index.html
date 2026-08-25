@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -180,36 +181,26 @@
 <script>
 /* ---------------- Question bank ---------------- */
 const QUESTIONS = [
-{q:"In a row of 72 students, Ravi is 29th from the left. What is Ravi's position from the right?",o:["42nd","43rd","44th","45th"],a:2},
-{q:"Five students A, B, C, D and E scored different marks.\nA scored more than D.\nC scored less than A but more than B.\nE scored more than A.\nWho scored the highest marks?",o:["A","B","C","E"],a:3},
-{q:"Arrange the following stages of software development in the correct order.\nCoding / Requirement Analysis / Deployment / Design / Testing",o:["2,4,1,5,3","2,1,4,5,3","4,2,1,5,3","2,4,5,1,3"],a:0},
-{q:"There are 90 students in a class. Anitha is 36th from the right. Find her rank from the left.",o:["54th","55th","56th","57th"],a:1},
-{q:"Five friends P, Q, R, S and T have different heights.\nP is taller than S.\nR is shorter than P but taller than T.\nQ is taller than P.\nWho is the second tallest?",o:["P","Q","R","S"],a:0},
-{q:"In a queue, Deepak is 17th from the left and 42nd from the right. How many people are there in the queue?",o:["57","58","59","60"],a:1},
-{q:"Arrange the stages of the water cycle.\nCondensation / Collection / Evaporation / Precipitation",o:["3,1,4,2","1,3,4,2","3,4,1,2","2,3,1,4"],a:0},
-{q:"In a row of 65 students, Arun is 18th from the left and Vijay is 24th from the left. How many students are standing between them?",o:["4","5","6","7"],a:1},
-{q:"Five employees A, B, C, D and E earn different salaries.\nD earns more than B.\nC earns less than A.\nE earns more than D but less than A.\nB earns more than C.\nWho earns the highest salary?",o:["A","B","D","E"],a:0},
-{q:"Five students A, B, C, D and E are sitting in a row.\nA sits to the left of B.\nD sits between A and B.\nC sits immediately to the right of B.\nE sits at the extreme right.\nWho sits in the middle?",o:["A","B","C","D"],a:1},
-{q:"There are 80 students in a class. A is 21st from the left. B is 21st from the right. How many students are standing between A and B?",o:["36","37","38","39"],a:2},
-{q:"Arrange the following according to the human life cycle.\nAdult / Child / Infant / Teenager",o:["3,2,4,1","2,3,4,1","3,4,2,1","2,4,3,1"],a:0},
-{q:"Five friends A, B, C, D and E have different ages.\nA is older than C.\nD is younger than B but older than E.\nC is younger than E.\nB is younger than A.\nWho is the oldest?",o:["A","B","C","Cannot be determined"],a:0},
-{q:"Rahul is 18th from the left. There are 22 students to the right of Rahul. How many students are there in the class?",o:["39","40","41","42"],a:1},
-{q:"Five friends A, B, C, D and E are sitting in a row.\nB sits immediately to the left of C.\nA sits at one of the ends.\nD sits immediately to the right of C.\nE sits immediately to the left of A.\nWho sits at the extreme left?",o:["A","B","C","E"],a:1},
-{q:"There are 95 students in a class. Rohan is 38th from the left. What is his position from the right?",o:["56th","57th","58th","59th"],a:2},
-{q:"Arrange the following stages in the correct order.\nSeed / Plant / Flower / Fruit",o:["1,2,3,4","2,1,3,4","1,3,2,4","2,3,1,4"],a:0},
-{q:"Five students P, Q, R, S and T scored different marks.\nP scored more than Q.\nR scored less than S.\nT scored more than P but less than S.\nQ scored more than R.\nWho scored the highest marks?",o:["P","Q","S","T"],a:2},
-{q:"In a queue, Anitha is 26th from the left and 38th from the right. Find the total number of students.",o:["62","63","64","65"],a:1},
-{q:"Arrange the following in chronological order.\nWake up / Reach College / Have Breakfast / Attend Class",o:["1,2,3,4","1,3,2,4","3,1,2,4","1,3,4,2"],a:1},
-{q:"Five friends A, B, C, D and E have different heights.\nA is taller than D.\nB is shorter than A.\nC is taller than B.\nE is taller than C but shorter than A.\nWho is the second tallest?",o:["B","C","D","E"],a:3},
-{q:"There are 84 students in a row. A is 24th from the left. B is 30th from the right. How many students stand between them?",o:["29","30","31","32"],a:1},
-{q:"Five friends A, B, C, D and E are sitting in a row.\nC sits immediately to the right of A.\nD sits at the extreme left.\nB sits immediately to the left of E.\nE sits at the extreme right.\nWho sits in the middle?",o:["A","B","C","D"],a:2},
-{q:"Arrange the following historical periods from earliest to latest.\nAncient Age / Medieval Age / Modern Age / Contemporary Age",o:["1,2,3,4","2,1,3,4","1,3,2,4","2,3,1,4"],a:0},
-{q:"In a row of students, A is 18th from the left. B is 18th from the right. There are 65 students in the row. How many students stand between A and B?",o:["28","29","30","31"],a:1},
-{q:"Five students A, B, C, D and E scored different marks.\nA scored more than C.\nB scored more than A.\nD scored less than C.\nE scored more than B.\nWho scored the lowest marks?",o:["A","C","D","E"],a:2},
-{q:"Arrange the stages of the digestion process.\nMouth / Stomach / Small Intestine / Esophagus",o:["1,4,2,3","1,2,4,3","4,1,2,3","1,4,3,2"],a:0},
-{q:"There are 76 students in a class. Priya is 29th from the right. How many students are standing to her left?",o:["46","47","48","49"],a:1},
-{q:"Five friends P, Q, R, S and T have different ages.\nP is older than Q.\nR is younger than P but older than T.\nS is older than R but younger than P.\nQ is older than T.\nWho is the youngest?",o:["P","Q","R","T"],a:3},
-{q:"Five friends A, B, C, D and E are standing in a row.\nA stands at one end.\nC stands immediately to the right of B.\nD stands immediately to the left of B.\nE stands at the opposite end.\nWho stands in the middle?",o:["B","C","D","E"],a:0}
+{q:"A dishonest shopkeeper uses a weight of 940g instead of 1kg and marks up his goods by 20%. Find his overall profit percentage.",o:["12.5%","27.66%","20%","15%"],a:1},
+{q:"A trader marks his goods 40% above cost price but allows a discount of 15% and additionally gives a free gift worth 5% of cost price. Find his net profit or loss percentage.",o:["14% profit","19% profit","9% profit","5% loss"],a:2},
+{q:"Two items are sold at ₹990 each, one at a profit of 10% and the other at a loss of 10%. Find the overall profit or loss percentage.",o:["No profit no loss","1% loss","1% profit","2% loss"],a:1},
+{q:"A man buys two watches for ₹1,950 combined. He sells one at 20% profit and the other at 15% loss, with no overall gain or loss. Find the cost price of each watch.",o:["₹750, ₹1200","₹800, ₹1150","₹900, ₹1050","₹650, ₹1300"],a:2},
+{q:"By selling an article for ₹720, a shopkeeper loses 10%. At what price should he sell it to gain 15%?",o:["₹900","₹828","₹920","₹850"],a:2},
+{q:"A shopkeeper allows successive discounts of 20% and 10% on the marked price. If the final selling price is ₹1,440, find the marked price.",o:["₹1,800","₹1,900","₹2,000","₹2,100"],a:2},
+{q:"A retailer buys a radio for ₹225 and overheads are 10% of cost price. He sells it at a profit of 15% on the total cost. Find the selling price.",o:["₹284.63","₹258.75","₹270","₹300"],a:1},
+{q:"If the cost price of 15 articles equals the selling price of 12 articles, find the profit percentage.",o:["20%","25%","15%","30%"],a:1},
+{q:"A man sold two horses at ₹1,995 each. On one he gained 15% and on the other he lost 15%. Find his overall gain or loss percentage.",o:["2.25% loss","2.25% profit","No loss no gain","4.5% loss"],a:0},
+{q:"A shopkeeper increases the marked price by 25% and then offers a discount of 25%. Find his net profit or loss percentage.",o:["No change","6.25% loss","6.25% profit","12.5% loss"],a:1},
+{q:"A wholesaler sells goods to a retailer at 20% profit; the retailer sells to a customer at 25% profit. If the customer pays ₹750, find the wholesaler's cost price.",o:["₹450","₹500","₹480","₹520"],a:1},
+{q:"A trader marked his goods at 30% above cost price and sold them after allowing a discount, making a profit of 17%. Find the discount percentage.",o:["10%","13%","8%","15%"],a:0},
+{q:"A man purchases 11 oranges for ₹10 and sells 10 oranges for ₹11. Find his profit percentage.",o:["20%","21%","10%","11%"],a:1},
+{q:"Find the single discount equivalent to two successive discounts of 20% and 5%.",o:["25%","24%","23%","22%"],a:1},
+{q:"A dealer professes to sell his goods at cost price but uses a false weight and gains 25%. Find the weight he uses instead of 1000g.",o:["750g","800g","850g","900g"],a:1},
+{q:"A man buys an article and sells it at a gain of 5%. Had he bought it for 5% less and sold it for ₹63 less, he would have gained 10%. Find the original cost price.",o:["₹600","₹630","₹700","₹720"],a:1},
+{q:"A shopkeeper sells an item at a loss of 15%. If he had sold it for ₹450 more, he would have gained 8%. Find the cost price.",o:["₹1,800","₹1,956.5","₹1,957","₹2,000"],a:1},
+{q:"On selling 17 balls at ₹720, there is a loss equal to the cost price of 5 balls. Find the cost price of one ball.",o:["₹45","₹50","₹60","₹55"],a:1},
+{q:"A trader buys goods at 20% discount on marked price and marks up the goods by 40% above the marked price before selling. Find his profit percentage on cost price.",o:["60%","65%","75%","80%"],a:2},
+{q:"A man sells two articles at the same price. He makes a profit of 25% on the first and a loss of 25% on the second. Find his overall profit or loss percentage.",o:["No loss no gain","6.25% loss","6.25% profit","5% loss"],a:1}
 ];
 const ADMIN_PASSCODE = "1234";
 
@@ -226,7 +217,37 @@ function getSupabaseClient(){
   return null;
 }
 
+/* ---------------- Local fallback storage ----------------
+   Supabase RLS can silently block reads even when inserts work.
+   Every attempt is also written to localStorage on this device so:
+   1) the "one attempt only" check still works even if Supabase is
+      unreachable or misconfigured, and
+   2) the Instructor Report always has something to show, with a
+      diagnostic banner if Supabase reads are broken. */
+const LOCAL_KEY = 'quiz_attempts_local_v1';
+
+function localGetAll(){
+  try{ return JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); }
+  catch(e){ return []; }
+}
+function localSave(record){
+  try{
+    const rows = localGetAll();
+    rows.unshift({
+      name: record.name, roll_no: record.roll, email: record.email,
+      score: record.score, total: record.total, duration_text: record.durationText,
+      status: record.violation ? 'FLAGGED' : (record.timeExpired ? 'TIME UP' : 'CLEAN'),
+      reason: record.violationReason, created_at: new Date().toISOString(), source:'local'
+    });
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
+  }catch(e){ console.error('Could not save locally', e); }
+}
+function localHasEmail(email){
+  return localGetAll().some(r => r.email === email);
+}
+
 async function backendCheckEmail(email){
+  if(localHasEmail(email)) return true; // enforce one-attempt even offline / RLS-blocked
   const client = getSupabaseClient();
   if(!client) return false;
   const { data, error } = await client.from('quiz_attempts').select('email').eq('email', email);
@@ -235,6 +256,9 @@ async function backendCheckEmail(email){
 }
 
 async function backendSubmit(record){
+  // Always keep a local copy first so one-attempt enforcement and the
+  // report both work no matter what Supabase does.
+  localSave(record);
   const client = getSupabaseClient();
   if(!client) throw new Error("Supabase client not initialized");
   const { data, error } = await client.from('quiz_attempts').insert([{
@@ -252,11 +276,22 @@ async function backendSubmit(record){
 }
 
 async function backendList(){
+  const localRows = localGetAll();
   const client = getSupabaseClient();
-  if(!client) return [];
+  if(!client) return { rows: localRows, remoteError: 'Supabase client not initialized' };
+
   const { data, error } = await client.from('quiz_attempts').select('*').order('created_at', { ascending: false });
-  if(error){ console.error('Error fetching list:', error); return []; }
-  return data || [];
+  if(error){
+    console.error('Error fetching list:', error);
+    return { rows: localRows, remoteError: error.message || 'Could not read from Supabase (check RLS policies).' };
+  }
+
+  const remoteRows = (data || []).map(r => ({ ...r, source:'remote' }));
+  // Merge remote + local, de-duplicating by email (remote wins if both exist).
+  const remoteEmails = new Set(remoteRows.map(r => r.email));
+  const merged = [...remoteRows, ...localRows.filter(r => !remoteEmails.has(r.email))];
+  merged.sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+  return { rows: merged, remoteError: null };
 }
 
 const ROSTER = [
@@ -342,288 +377,4 @@ document.addEventListener('fullscreenchange', ()=>{
   if(quizActive && !document.fullscreenElement) endDueToViolation('Exited fullscreen');
 });
 document.addEventListener('contextmenu', e=>{ if(quizActive) e.preventDefault(); });
-document.addEventListener('copy', e=>{ if(quizActive) e.preventDefault(); });
-document.addEventListener('paste', e=>{ if(quizActive) e.preventDefault(); });
-document.addEventListener('keydown', e=>{
-  if(!quizActive) return;
-  if((e.ctrlKey||e.metaKey) && ['c','v','u','p'].includes(e.key.toLowerCase())) e.preventDefault();
-  if(e.key === 'F11' || e.key === 'F12') e.preventDefault();
-});
-window.addEventListener('beforeunload', (e)=>{
-  if(quizActive){ e.preventDefault(); e.returnValue=''; }
-});
-
-/* ---------------- Screens ---------------- */
-function renderRegistration(){
-  app.innerHTML = `
-    <h1 class="display">Aptitude Quiz — Registration</h1>
-    <p class="lede">Enter your details to begin. Once the test starts, switching tabs or windows ends it immediately and your attempt is recorded as a violation.</p>
-    <div class="rules">
-      <h3>⚠ TEST INTEGRITY RULES</h3>
-      <ul>
-        <li>You have <strong>15 minutes</strong> total — the test auto-submits when time runs out.</li>
-        <li>The test runs in fullscreen — stay on this tab and don't exit fullscreen, or the test auto-submits.</li>
-        <li>Copy, paste and right-click are disabled during the test.</li>
-        <li>The test has ${QUESTIONS.length} questions, one attempt only.</li>
-        <li>Your score is saved and visible to your instructor.</li>
-      </ul>
-    </div>
-    <label>Full name</label>
-    <input type="text" id="fName" placeholder="e.g. VIGNESH V S">
-    <label>Roll number</label>
-    <input type="text" id="fRoll" placeholder="e.g. 25205001">
-    <label>Gmail address</label>
-    <input type="text" id="fEmail" placeholder="25205001@nec.edu.in">
-    <p class="hint">Your Gmail must be exactly &lt;your roll number&gt;@nec.edu.in — and must match your registered name. Each Gmail can attempt the test only once.</p>
-    <div id="regError" style="display:none;color:var(--danger);background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.35);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px;"></div>
-    <button class="btn" id="startBtn">Begin Test</button>
-  `;
-  const errBox = document.getElementById('regError');
-  function showError(msg){ errBox.textContent = msg; errBox.style.display='block'; }
-  function hideError(){ errBox.style.display='none'; }
-
-  document.getElementById('startBtn').onclick = async ()=>{
-    hideError();
-    const name = document.getElementById('fName').value.trim();
-    const roll = document.getElementById('fRoll').value.trim();
-    const email = document.getElementById('fEmail').value.trim().toLowerCase();
-    if(!name || !roll || !email){ showError('Please fill in all fields.'); return; }
-
-    const rosterEntry = findRosterByRoll(roll);
-    if(!rosterEntry){ showError('This roll number is not on the registered class list.'); return; }
-    if(normalize(name) !== normalize(rosterEntry.name)){
-      showError('Name does not match the registered name for this roll number.'); return;
-    }
-    const expectedEmail = roll.trim() + '@nec.edu.in';
-    if(email !== expectedEmail){
-      showError(`Gmail must be exactly ${expectedEmail}`); return;
-    }
-
-    const startBtn = document.getElementById('startBtn');
-    startBtn.disabled = true; startBtn.textContent = 'Checking...';
-    let alreadyUsed = false;
-    try{
-      alreadyUsed = await backendCheckEmail(email);
-    }catch(err){ console.error('Could not verify email', err); }
-    if(alreadyUsed){
-      showError('This Gmail has already been used to attempt the test. Only one attempt is allowed.');
-      startBtn.disabled = false; startBtn.textContent = 'Begin Test';
-      return;
-    }
-
-    student = {name, roll, email};
-    answers = new Array(QUESTIONS.length).fill(null);
-    current = 0;
-    violation = false;
-    violationReason = null;
-    timeExpired = false;
-    startTime = Date.now();
-    quizActive = true;
-    setStatus('active');
-    startTimer();
-    const el = document.documentElement;
-    if(el.requestFullscreen){ el.requestFullscreen().catch(()=>{}); }
-    renderQuestion();
-  };
-}
-
-function renderQuestion(){
-  const q = QUESTIONS[current];
-  const pct = Math.round(((current)/QUESTIONS.length)*100);
-  app.innerHTML = `
-    <div class="progress-row">
-      <span class="qcount mono">Q${current+1} / ${QUESTIONS.length}</span>
-      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <span class="qcount mono" id="timerDisplay">${formatDuration(TIME_LIMIT_MS - (Date.now() - startTime))}</span>
-    </div>
-    <div class="qtext">${q.q}</div>
-    <div class="options" id="opts">
-      ${q.o.map((opt,i)=>`
-        <div class="opt${answers[current]===i?' selected':''}" data-i="${i}">
-          <div class="letter">${String.fromCharCode(65+i)}</div>
-          <div class="otext">${opt}</div>
-        </div>`).join('')}
-    </div>
-    <div class="navrow">
-      <button class="btn secondary" id="prevBtn" ${current===0?'disabled style="opacity:0.4;cursor:not-allowed;"':''}>Previous</button>
-      <button class="btn" id="nextBtn">${current===QUESTIONS.length-1?'Submit Test':'Next'}</button>
-    </div>
-  `;
-  document.querySelectorAll('.opt').forEach(el=>{
-    el.onclick = ()=>{ answers[current]=parseInt(el.dataset.i); renderQuestion(); };
-  });
-  document.getElementById('prevBtn').onclick = ()=>{ if(current>0){current--; renderQuestion();} };
-  document.getElementById('nextBtn').onclick = ()=>{
-    if(current === QUESTIONS.length-1){
-      quizActive=false; setStatus('standby');
-      if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); }
-      finishQuiz();
-    }
-    else { current++; renderQuestion(); }
-  };
-}
-
-function scoreQuiz(){
-  let score = 0;
-  QUESTIONS.forEach((q,i)=>{ if(answers[i]===q.a) score++; });
-  return score;
-}
-
-function formatDuration(ms){
-  const totalSec = Math.max(0, Math.round(ms/1000));
-  const m = Math.floor(totalSec/60);
-  const s = totalSec%60;
-  return `${m}m ${s.toString().padStart(2,'0')}s`;
-}
-
-async function finishQuiz(){
-  clearInterval(timerInterval);
-  const score = scoreQuiz();
-  const durationMs = startTime ? Math.min(Date.now() - startTime, TIME_LIMIT_MS) : null;
-  const durationText = durationMs !== null ? formatDuration(durationMs) : '—';
-  const reasonText = violation ? violationReason : (timeExpired ? 'Time expired (auto-submitted)' : 'Completed within time');
-  const record = {
-    name: student.name, roll: student.roll, email: student.email,
-    score, total: QUESTIONS.length, violation, violationReason: reasonText,
-    timeExpired, durationMs, durationText
-  };
-  let saveFailed = false;
-  try{
-    await backendSubmit(record);
-  }catch(err){ console.error('Could not save attempt to Supabase', err); saveFailed = true; }
-
-  app.innerHTML = `
-    <h1 class="display" style="text-align:center;">${violation ? 'Test Ended — Violation Detected' : timeExpired ? "Time's Up" : 'Test Complete'}</h1>
-    <div class="result-score">
-      <div class="num" style="color:${violation?'var(--danger)':'var(--safe)'}">${score}</div>
-      <div class="of">out of ${QUESTIONS.length} correct · completed in ${durationText}</div>
-      ${violation ? `<div class="badge-flag">⚠ ${violationReason} — attempt flagged</div>` : ''}
-      ${(!violation && timeExpired) ? `<div class="badge-flag" style="background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.4);color:var(--warn);">⏱ 15-minute limit reached — test auto-submitted</div>` : ''}
-      ${saveFailed ? `<div class="badge-flag" id="saveFailBox">⚠ Could not reach the database — your result was NOT saved yet. <span id="retrySaveLink" style="text-decoration:underline;cursor:pointer;">Tap to retry</span></div>` : ''}
-    </div>
-    <div class="review">
-      ${QUESTIONS.map((q,i)=>{
-        const chosen = answers[i];
-        const correct = q.a;
-        const isRight = chosen === correct;
-        return `<div class="review-item">
-          <div class="q">${i+1}. ${q.q.split('\n')[0]}</div>
-          <div class="a ${isRight?'correct':'wrong'}">Your answer: ${chosen===null?'— not answered —':q.o[chosen]} ${isRight?'✓':'· Correct: '+q.o[correct]}</div>
-        </div>`;
-      }).join('')}
-    </div>
-  `;
-
-  if(saveFailed){
-    const attachRetry = ()=>{
-      const link = document.getElementById('retrySaveLink');
-      if(!link) return;
-      link.onclick = async ()=>{
-        const box = document.getElementById('saveFailBox');
-        box.textContent = 'Retrying...';
-        try{
-          await backendSubmit(record);
-          box.textContent = '✓ Saved to the database.';
-          box.style.color = 'var(--safe)';
-        }catch(err){
-          box.innerHTML = '⚠ Still could not reach the database. <span id="retrySaveLink" style="text-decoration:underline;cursor:pointer;">Tap to retry</span>';
-          attachRetry();
-        }
-      };
-    };
-    attachRetry();
-  }
-}
-
-/* ---------------- Admin report ---------------- */
-document.getElementById('adminToggle').onclick = async ()=>{
-  const code = prompt('Instructor passcode:');
-  if(code !== ADMIN_PASSCODE){ if(code!==null) alert('Incorrect passcode.'); return; }
-  renderAdmin();
-};
-
-async function renderAdmin(){
-  quizActive = false;
-  setStatus('standby');
-  let rawRows = [];
-  try{
-    rawRows = await backendList();
-  }catch(err){ console.error(err); }
-
-  const rows = rawRows.map(r => ({
-    name: r.name, 
-    roll: r.roll_no, 
-    email: r.email,
-    score: r.score, 
-    total: r.total, 
-    durationText: r.duration_text,
-    violation: r.status === 'FLAGGED', 
-    timeExpired: r.status === 'TIME UP',
-    violationReason: r.reason, 
-    timestamp: r.created_at
-  }));
-
-  app.innerHTML = `
-    <h1 class="display">Instructor Report</h1>
-    <p class="lede">Live from Supabase — most recent attempt first.</p>
-    <div style="display:flex;gap:10px;margin-bottom:20px;">
-      <button class="btn secondary" id="csvBtn" style="width:auto;flex:1;">Download CSV</button>
-      <button class="btn secondary" id="mailBtn" style="width:auto;flex:1;">Open email draft</button>
-    </div>
-    <div style="overflow-x:auto;">
-    <table>
-      <thead><tr><th>Name</th><th>Roll No</th><th>Score</th><th>Time Taken</th><th>Status</th><th>Reason</th><th>Submitted</th></tr></thead>
-      <tbody>
-        ${rows.length===0 ? `<tr><td colspan="7" style="color:var(--muted);">No attempts recorded yet.</td></tr>` :
-          rows.map(r=>`
-          <tr>
-            <td>${r.name}</td>
-            <td class="mono">${r.roll}</td>
-            <td class="mono">${r.score}/${r.total}</td>
-            <td class="mono">${r.durationText || '—'}</td>
-            <td>${r.violation ? '<span class="tag flag">FLAGGED</span>' : r.timeExpired ? '<span class="tag" style="background:rgba(251,191,36,0.12);color:var(--warn);border:1px solid rgba(251,191,36,0.3);">TIME UP</span>' : '<span class="tag ok">CLEAN</span>'}</td>
-            <td style="color:var(--muted);font-size:12px;">${r.violationReason || '—'}</td>
-            <td class="mono" style="color:var(--muted);">${new Date(r.timestamp).toLocaleString()}</td>
-          </tr>`).join('')}
-      </tbody>
-    </table>
-    </div>
-    <button class="btn secondary" id="backBtn" style="margin-top:24px;">Back to registration</button>
-  `;
-  document.getElementById('backBtn').onclick = renderRegistration;
-
-  document.getElementById('csvBtn').onclick = ()=>{
-    const header = ['Name','Roll No','Email','Score','Total','Time Taken','Status','Reason','Submitted At'];
-    const lines = [header.join(',')];
-    rows.forEach(r=>{
-      const status = r.violation ? 'FLAGGED' : (r.timeExpired ? 'TIME UP' : 'CLEAN');
-      const cells = [r.name, r.roll, r.email, r.score, r.total, r.durationText, status, r.violationReason, new Date(r.timestamp).toLocaleString()];
-      lines.push(cells.map(c => `"${String(c).replace(/"/g,'""')}"`).join(','));
-    });
-    const blob = new Blob([lines.join('\n')], {type:'text/csv'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'aptitude-quiz-report.csv';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
-
-  document.getElementById('mailBtn').onclick = ()=>{
-    const bodyLines = rows.map(r=>{
-      const status = r.violation ? 'FLAGGED' : (r.timeExpired ? 'TIME UP' : 'CLEAN');
-      return `${r.name} | ${r.roll} | ${r.score}/${r.total} | ${r.durationText} | ${status} | ${r.violationReason}`;
-    });
-    const body = `Aptitude Quiz Report\nName | Roll No | Score | Time | Status | Reason\n` + bodyLines.join('\n');
-    const mailto = `mailto:?subject=${encodeURIComponent('Aptitude Quiz Report')}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-  };
-}
-
-/* ---------------- Init ---------------- */
-window.addEventListener('DOMContentLoaded', ()=>{
-  setStatus('standby');
-  renderRegistration();
-});
-</script>
-</body>
-</html>
+document.addEventListener('copy'
